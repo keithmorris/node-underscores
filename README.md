@@ -1,10 +1,8 @@
 # underscores
 
-A command line shortcut for the [Underscores theme generator](https://underscores.me/). It submits the same form as the website, downloads the resulting WordPress starter theme, and extracts it into the current directory.
+Create a WordPress starter theme from the [Underscores generator](https://underscores.me/) without leaving your terminal. This CLI sends your theme details to the generator, downloads the ZIP, and extracts the theme into your current directory.
 
-## Requirements
-
-Node.js 20 or newer and access to `https://underscores.me/`. The generated theme depends on that website remaining available.
+Requires Node.js 20 or newer and an internet connection. Theme generation depends on `underscores.me` being available.
 
 ## Install
 
@@ -12,29 +10,41 @@ Node.js 20 or newer and access to `https://underscores.me/`. The generated theme
 npm install -g underscores
 ```
 
-## Use
+## Create a theme
 
-Run `underscores` in your `wp-content/themes` directory to answer interactive prompts. You can also provide options, which is useful in scripts:
+From your WordPress installation's `wp-content/themes` directory, run:
+
+```sh
+underscores
+```
+
+The CLI prompts for a theme name and any other details you have not supplied. The generated theme appears in a directory named after its slug.
+
+To provide options on the command line:
 
 ```sh
 underscores --name "My Great Theme" --slug my-great-theme \
-  --description "A starter theme" --author "Jane Doe" \
-  --url https://example.com --no-sass --woocommerce --keep
+  --author "Jane Doe" --url https://example.com \
+  --no-sass --woocommerce --keep
 ```
 
-Only `--name` is required. If run in a terminal, missing options are prompted for. Without a terminal, the slug is derived from the name, Sass is enabled, WooCommerce boilerplate is disabled, and the ZIP is not saved. The generated theme is placed in a directory named after its slug. The command refuses to replace an existing theme directory or kept ZIP file.
+When running without an interactive terminal, `--name` is required. Omitted options use the defaults below, so `underscores --name "My Great Theme"` is enough for a script.
 
-| Option | Meaning |
-| --- | --- |
-| `-n, --name` | Theme name |
-| `-g, --slug` | Theme slug and output directory name |
-| `-d, --description` | Theme description |
-| `-a, --author` | Author name |
-| `-u, --url` | Author URL (`--author_uri` is also accepted) |
-| `-s, --sass` | Include Sass files (the default) |
-| `--no-sass` | Exclude Sass files |
-| `--woocommerce` | Include WooCommerce boilerplate |
-| `-k, --keep` | Keep the downloaded ZIP |
-| `-h, --help` | Show help |
+## Options
 
-The command checks the response and ZIP contents before extraction. Network and generator errors cause a nonzero exit status.
+| Option | Description | Default when not prompted |
+| --- | --- | --- |
+| `-n, --name <name>` | Theme name | Required |
+| `-g, --slug <slug>` | Theme slug and output directory | Derived from the name |
+| `-d, --description <text>` | Theme description | Empty |
+| `-a, --author <name>` | Author name | Empty |
+| `-u, --url <url>` | Author URL | Empty |
+| `-s, --sass` | Include Sass files | Enabled |
+| `--no-sass` | Exclude Sass files | — |
+| `--woocommerce` | Include WooCommerce boilerplate | Disabled |
+| `-k, --keep` | Save `<slug>.zip` alongside the theme | Disabled |
+| `-h, --help` | Show command help | — |
+
+`--author_uri` is also accepted as an alias for `--url`. A slug must start and end with a lowercase letter or number; single hyphens or underscores can separate its parts.
+
+The CLI does not overwrite an existing theme directory or a ZIP file saved with `--keep`. It checks the download before extraction and exits with an error if generation fails.
