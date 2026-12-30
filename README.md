@@ -1,54 +1,40 @@
-#underscores
+# underscores
 
-underscores is a command line utility for generating and downloading your Underscores (_s) based Wordpress starter theme.
+A command line shortcut for the [Underscores theme generator](https://underscores.me/). It submits the same form as the website, downloads the resulting WordPress starter theme, and extracts it into the current directory.
 
-## What it does
-This tool acts as a shortcut for the form found on [http://underscores.me](http://underscores.me) that customizes and downloads a starter Underscores theme. This tool calls the same endpoint as the form on the website so the results should be the same.
+## Requirements
 
-The utility asks for user input and then downloads and unzips the customizes Underscores theme. Optionally, you may choose to save the downloaded zip file.
+Node.js 20 or newer and access to `https://underscores.me/`. The generated theme depends on that website remaining available.
 
-##Installation
-Installation is super simple through NPM. Here we install globally so you can use it anywhere:
+## Install
 
-    npm install -g underscores
+```sh
+npm install -g underscores
+```
 
-## Usage
-Typically you would run the command from within your `wp-content/themes/` directory of your Wordpress installation. 
+## Use
 
-### Basic Usage
-Simply running the `underscores` command by itself will walk you through a series of questions and then download the theme.
+Run `underscores` in your `wp-content/themes` directory to answer interactive prompts. You can also provide options, which is useful in scripts:
 
-### Advanced Usage
-You may also supply all of the options that are collected in the basic method through command line parameters.
+```sh
+underscores --name "My Great Theme" --slug my-great-theme \
+  --description "A starter theme" --author "Jane Doe" \
+  --url https://example.com --no-sass --woocommerce --keep
+```
 
-#### Full example:
+Only `--name` is required. If run in a terminal, missing options are prompted for. Without a terminal, the slug is derived from the name, Sass is enabled, WooCommerce boilerplate is disabled, and the ZIP is not saved. The generated theme is placed in a directory named after its slug. The command refuses to replace an existing theme directory or kept ZIP file.
 
-This example demonstrates defining all of the parameters at the command line.
-    
-    underscores -n "My Great Theme" -d "Great theme like you've never seen before" -g "my-great-theme" -a "Keith Morris <email@example.com>" -u "http:www.example.com" -s -k
+| Option | Meaning |
+| --- | --- |
+| `-n, --name` | Theme name |
+| `-g, --slug` | Theme slug and output directory name |
+| `-d, --description` | Theme description |
+| `-a, --author` | Author name |
+| `-u, --url` | Author URL (`--author_uri` is also accepted) |
+| `-s, --sass` | Include Sass files (the default) |
+| `--no-sass` | Exclude Sass files |
+| `--woocommerce` | Include WooCommerce boilerplate |
+| `-k, --keep` | Keep the downloaded ZIP |
+| `-h, --help` | Show help |
 
-#### From the --help command
-
-	Run underscores without command line arguments and you will be prompted for all options. Otherwise, run underscores with arguments to specify one or more options at the command prompt.
-
-	Examples:
-	  underscores                        you will be prompted for everything
-	  underscores -n "My Great Theme"    You will be prompted for everything but the name of the theme.
-
-
-	Options:
-	  --name, -n         The name of your theme.                                                 
-	  --description, -d  The theme's description.                                                
-	  --slug, -g         The theme's Wordpress slug (this also defines resultant directory name).
-	  --author, -a       Your theme's author.                                                    
-	  --url, -u          Your theme's author's url                                               
-	  --sass, -s         Download the "Sassified" version of the theme.                          
-	  --keep, -k         Keep the downloaded zip file after extraction                           
-	  --help, -h         Show this help message
-	  
-## Additional Uses
-
-If used in conjunction with the [getwordpress](https://www.npmjs.org/package/getwordpress) module, you can very easliy download wordpress and install an underscores theme:
-
-	getwordpress && cd wp-content/themes && underscores -n "Great Theme"
-	
+The command checks the response and ZIP contents before extraction. Network and generator errors cause a nonzero exit status.
