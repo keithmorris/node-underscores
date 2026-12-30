@@ -1,6 +1,6 @@
 {
   "name": "underscores",
-  "version": "0.0.2",
+  "version": "1.0.0",
   "description": "A command line utility for generating your Underscores (_s) based Wordpress starter theme.",
   "main": "index.js",
   "bin": "index.js",
